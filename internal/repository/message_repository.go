@@ -389,7 +389,7 @@ func scanMessage(s scanner) (*model.Message, error) {
 
 	m.ReceivedAt = time.Unix(receivedAt, 0).UTC()
 	m.FetchedAt = time.Unix(fetchedAt, 0).UTC()
-	m.AudioPath = audioPath.String
+	m.AudioPath = strings.ReplaceAll(audioPath.String, "\\", "/")
 	m.AudioBytes = audioBytes.Int64
 	m.AudioError = audioError.String
 	m.AdminComment = adminComment.String

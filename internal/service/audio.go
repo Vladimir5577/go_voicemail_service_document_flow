@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"time"
@@ -31,7 +32,7 @@ func audioRelPath(mailbox, recordID string, receivedAt time.Time) (string, error
 		return "", fmt.Errorf("недопустимый идентификатор записи: %q", recordID)
 	}
 
-	return filepath.Join(
+	return path.Join(
 		receivedAt.Format("2006"),
 		receivedAt.Format("01"),
 		mailbox+"-"+recordID+".mp3",

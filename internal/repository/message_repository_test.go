@@ -399,3 +399,18 @@ func TestMailboxesCountsPerBoxAndTakesFreshestName(t *testing.T) {
 		t.Errorf("имя ящика 051 = %q", refs[0].Name)
 	}
 }
+
+func TestReadLegacyWindowsAudioPath(t *testing.T) {
+	repo := newTestRepo(t)
+	ctx := context.Background()
+	if err := repo.Upsert(ctx, sample("old", "2026\\08\\090-old.mp3")); err != nil {
+		t.Fatal(err)
+	}
+	messages, _, err := repo.List(ctx, Filter{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(messages) != 1 || messages[0].AudioPath != "2026/08/090-old.mp3" {
+		t.Fatalf("unexpected messages: %v", messages)
+	}
+}
