@@ -423,10 +423,3 @@ func nullInt(v int64) any {
 	}
 	return v
 }
-
-func nullFromPtr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
